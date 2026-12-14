@@ -262,36 +262,29 @@ Responses use one shape: `{ statusCode, data, message, success }`. Errors return
 **Database checks**
 - Documents inspected in MongoDB Compass / Atlas after each write operation (users, videos, likes, subscriptions, playlists).
 
-Automated tests are not included yet (see Known Limitations).
-
 ---
 
-## Known Limitations
+## Development Approach
 
-- Videos are uploaded through the server to Cloudinary, so large files can be slow.
-- No automated test suite yet; testing was manual.
-- No pagination on the video list; channel search is by exact username only.
-- No rate limiting on login and register routes.
-- No server-side video transcoding; duration comes from Cloudinary.
-- The frontend API URL is set in code rather than an environment variable.
-
----
-
-## Development History
-
-The core app was first built with Code0 before this assessment. During the assessment window I reviewed the whole codebase with Code0 and added or fixed:
+I used Code0 from the very start of this project, not added later. I began by preparing a plan file with Code0: the features, the data models, the API routes and the order to build them in. Then I worked through the plan one feature at a time (auth, videos, comments, likes, subscriptions, playlists, dashboard, frontend), and after the features were in place I reviewed the codebase with Code0 to fix bugs and harden it:
 
 - Central error-handling middleware, so errors return JSON
 - Ownership checks on video and playlist routes
 - View counter and watch history
+- Input validation and upload handling
 - Removal of committed secrets and `node_modules`, with a root `.gitignore` and rotated credentials
-- This documentation
 
 ---
 
 ## AI Development Experience: Code0
 
-I used the **Code0 VS Code extension** (by Frigga) throughout this project to understand the codebase, add features, connect the frontend to the backend, and handle errors and exceptions. I asked for one feature or fix at a time, read each response and diff, adjusted what did not fit, and tested it myself before keeping it. Specific requests gave much better results than broad ones.
+I used the **Code0 VS Code extension** (by Frigga) from the beginning of this project: first to plan the work, then to add features, connect the frontend to the backend, and handle errors and exceptions. I asked for one feature or fix at a time, read each response and diff, adjusted what did not fit, and tested it myself before keeping it. Specific requests gave much better results than broad ones.
+
+### 0. Planning the project
+- **What I asked Code0:** to help me prepare a plan file before writing any code: features, data models, API routes and the build order.
+- **How it helped:** it turned my idea into a structured plan with phases and tasks, so I could build feature by feature instead of jumping around.
+- **What I verified myself:** I reviewed the plan and changed what did not fit, such as the models and the order of features, before approving it.
+- **Outcome:** a plan I followed to add each feature in order.
 
 ### 1. Building features across the backend
 - **What I asked Code0:** to help implement playlists, subscriptions, likes on videos, comments and tweets, and the dashboard stats, with routes, controllers and Mongoose models.
